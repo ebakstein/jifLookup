@@ -10,6 +10,21 @@ JCR category exports from Web of Science (CSV), saved as `<data>/<JCR year>/*.cs
 Filenames are arbitrary; a category may be split over several files (WoS export limit).
 By default `<data>` is `../data`, the `data` folder next to this repo; override it with `--data`.
 
+### Downloading the data
+
+1. Go to Clarivate's Journal Citation Reports (<https://jcr.clarivate.com>) and log in
+   (an institutional account is needed for exports).
+2. Browse by category, select **one** category and list all its journals
+   (keep the JCR year you want and all editions: SCIE, SSCI, AHCI, ESCI).
+3. Export the journal list to **CSV**. One export holds at most 600 rows; split larger
+   categories into several exports, as the tool pools and de-duplicates them.
+4. Save the file as `<data>/<JCR year>/<any name>.csv` (e.g. `data/2025/JCR_Neurosciences.csv`).
+5. Repeat for every category you need, then run `python3 jif_lookup.py pool`.
+
+**Export one category at a time.** If several categories are selected at once, WoS exports
+only the journal's aggregated JIF and quartile instead of one row per category, so the
+per-category ranks, percentiles and deciles cannot be computed.
+
 ```
 WoS/
 ├── code/            <- this repo
